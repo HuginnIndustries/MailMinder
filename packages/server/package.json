@@ -1,0 +1,40 @@
+{
+  "name": "@mailminder/server",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "description": "MailMinder API server: Hono + SQLite store, IMAP sync, and the agent session runtime.",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "workspace:*",
+    "@deepseek-ai/dsh-agent": "workspace:*",
+    "@deepseek-ai/dsh-llm": "workspace:*",
+    "@deepseek-ai/dsh-session": "workspace:*",
+    "@deepseek-ai/dsh-user-approval": "workspace:*",
+    "@hono/node-server": "^1.14.0",
+    "@mailminder/agent-core": "workspace:*",
+    "@mailminder/shared": "workspace:*",
+    "better-sqlite3": "^11.10.0",
+    "hono": "^4.7.0",
+    "imapflow": "^1.0.184",
+    "mailparser": "^3.15.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@mailminder/mcp-server": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vite": "^7.0.0",
+    "vitest": "^4.1.12"
+  }
+}

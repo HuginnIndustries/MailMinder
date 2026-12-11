@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+.next/
+out/
+*.tsbuildinfo
+
+# Data (local mail store, agent sessions, generated tokens)
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Tooling caches
+.toolcache/
+.pnpm-store/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Local reference checkout (the vendored, committed copy lives in packages/harness)
+use_for_agent_core/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+.toolcache/
+
+# Harness session archives / transcripts (never commit)
+dsh-session-*.zip
+session.jsonl
+
+# Review scratch dirs
+.review-*/
+
+# Dogfood scratch (session driver — never commit)
+.dogfood/

@@ -1,0 +1,36 @@
+{
+  "name": "@mailminder/mcp-server",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "description": "MailMinder MCP server: thin stdio client over the MailMinder REST API for MCP-capable agents (Claude Code, Claude Desktop, …).",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./tools": "./src/tools.ts",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mailminder-mcp": "bin/mailminder-mcp.mjs"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mailminder/shared": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vite": "^7.0.0",
+    "vitest": "^4.1.12"
+  }
+}

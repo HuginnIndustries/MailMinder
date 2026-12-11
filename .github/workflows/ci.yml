@@ -1,0 +1,88 @@
+# CI gates (roadmap Phase 0.5, spec work item 1).
+#
+# Runs the roadmap's quality gates on every PR and push to main:
+# `pnpm lint` + `pnpm typecheck` + `pnpm test` (mock-based suites, no network beyond the
+# registry) in the `gates` job, and the production build in the `build` job.
+# Both checks must be green before any PR merges — enforced procedurally via
+# `gh pr checks` by whoever merges; enable branch protection requiring both
+# checks once the repository is public.
+#
+# Deliberately blunt: no secrets, no `continue-on-error`, no `|| true`, no
+# path filters that could skip the gates for code changes. A check that
+# cannot fail is not a check — the spec proves the red path on the PR.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Force-pushed agent branches must not stack queued runs: the newest push
+# cancels the in-flight run for the same ref.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Read-only token: the gates need nothing more. Actions are pinned to commit
+# SHAs (version in the trailing comment).
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # Node 22 (no cache input: setup-node's `cache: pnpm` needs pnpm
+      # already on PATH to hash the lockfile — chicken-and-egg on this
+      # runner, which ships no corepack. The spec says one cache mechanism,
+      # not both: the pnpm store cache lives on pnpm/action-setup below.)
+      - name: Set up Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      # pnpm from the repo's `packageManager: pnpm@9.15.9` pin (the action
+      # reads it without a version input) — no hardcoded second pnpm version
+      # in this workflow — plus the pnpm store cache keyed on the lockfile.
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          cache: true
+
+      # Compiles better-sqlite3 from source; ubuntu-latest ships the toolchain.
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # Node 22 (cache on pnpm/action-setup, see gates job).
+      - name: Set up Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      # pnpm from the repo's `packageManager` pin (see gates job).
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          cache: true
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The Next.js production build: build breaks are cheap to catch here
+      # and expensive to catch in Phase 5.
+      - name: Build
+        run: pnpm build
