@@ -36,6 +36,7 @@ the prompts you send to your chosen model endpoint.
 - [Vendored Agent Harness](#vendored-agent-harness)
 - [Development](#development)
 - [Data & Storage](#data--storage)
+- [How It Was Built](#how-it-was-built)
 - [License](#license)
 
 ---
@@ -343,6 +344,14 @@ Everything lives under the data directory (`MAILMINDER_DATA_DIR`, default `./dat
 | `mailminder.db` | SQLite store (WAL): emails, message_locations, summaries, settings, sync cursors, FTS index |
 | `sessions/` | Harness session logs (JSONL) |
 | `dsh-home/`, `dsh-agents/` | Harness runtime homes (`DSH_HOME` / `DSH_AGENTS_HOME`) |
+
+## How It Was Built
+
+MailMinder was designed, specified, and reviewed by James Sesler, who also owns its testing and
+releases. AI coding agents wrote much of the implementation, working from the written phase specs
+in [`roadmap/`](roadmap/). Under [`roadmap/REVIEW-PROTOCOL.md`](roadmap/REVIEW-PROTOCOL.md), a separate
+review agent audits each phase against its spec and verifies claims by reading the code and running
+the commands, and CI (lint, typecheck, tests, build) must pass before merge.
 
 ## License
 
